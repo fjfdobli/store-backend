@@ -1,0 +1,59 @@
+# Store backend
+
+A starter Django REST Framework API for a store app, with one products endpoint that returns a placeholder response.
+
+## What it does
+
+- Django project `store_backend` with a `products` app.
+- `GET /products/` returns `{"message": "Hello World"}` through a Django REST Framework view.
+- Django admin at `/admin/`.
+- SQLite database for local development.
+
+The `products` app has no models yet, so there is no product data behind the endpoint.
+
+## Built with
+
+- Python
+- Django 5.1 (the project was generated with Django 5.1.3)
+- Django REST Framework
+- SQLite
+
+## How to run it locally
+
+There is no `requirements.txt`, so install the two packages directly:
+
+```bash
+python -m venv venv
+venv\Scripts\activate          # Windows
+# source venv/bin/activate     # macOS or Linux
+pip install django djangorestframework
+python manage.py migrate
+python manage.py runserver
+```
+
+Then open `http://127.0.0.1:8000/products/`.
+
+To use the admin, create a user first:
+
+```bash
+python manage.py createsuperuser
+```
+
+## API endpoints
+
+| Method | Path         | Description                                |
+| ------ | ------------ | ------------------------------------------ |
+| GET    | `/products/` | Returns `{"message": "Hello World"}`       |
+| GET    | `/admin/`    | Django admin site                          |
+
+## Project structure
+
+```text
+manage.py
+store_backend/     project settings, root URLs, ASGI and WSGI entry points
+products/          products app: views.py, urls.py, models.py, admin.py
+```
+
+## Related
+
+The `store` repository holds a React and Vite frontend for the same store. It currently loads its products from the public Fake Store API, not from this backend.
