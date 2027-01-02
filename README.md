@@ -14,19 +14,19 @@ The `products` app has no models yet, so there is no product data behind the end
 ## Built with
 
 - Python
-- Django 5.1 (the project was generated with Django 5.1.3)
+- Django 5.2 (the project was generated with Django 5.1.3)
 - Django REST Framework
 - SQLite
 
 ## How to run it locally
 
-There is no `requirements.txt`, so install the two packages directly:
+Install the dependencies from `requirements.txt`:
 
 ```bash
 python -m venv venv
 venv\Scripts\activate          # Windows
 # source venv/bin/activate     # macOS or Linux
-pip install django djangorestframework
+pip install -r requirements.txt
 python manage.py migrate
 python manage.py runserver
 ```
@@ -60,6 +60,7 @@ The settings read these environment variables, so nothing secret or machine-spec
 
 ```text
 manage.py
+requirements.txt   Python dependencies
 store_backend/     project settings, root URLs, ASGI and WSGI entry points
 products/          products app: views.py, urls.py, models.py, admin.py
 ```
