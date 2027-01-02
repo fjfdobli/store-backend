@@ -39,6 +39,16 @@ To use the admin, create a user first:
 python manage.py createsuperuser
 ```
 
+## Settings from the environment
+
+The settings read these environment variables, so nothing secret or machine-specific lives in the code:
+
+| Variable | Default | Use |
+| --- | --- | --- |
+| `DJANGO_SECRET_KEY` | A local-only placeholder | Any long random string. Set it anywhere other than your own machine. |
+| `DJANGO_DEBUG` | `true` | Set to `false` to turn off debug pages outside local development. |
+| `DJANGO_ALLOWED_HOSTS` | empty (only localhost works while debug is on) | Comma-separated host names the site answers to, such as `example.com,www.example.com`. Needed when `DJANGO_DEBUG` is `false`. |
+
 ## API endpoints
 
 | Method | Path         | Description                                |
